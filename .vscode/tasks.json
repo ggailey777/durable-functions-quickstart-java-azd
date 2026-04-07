@@ -1,0 +1,29 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "package (functions)",
+			"command": "mvn",
+			"args": [
+				"clean",
+				"package",
+				"-q"
+			],
+			"type": "shell",
+			"problemMatcher": "$javac",
+			"options": {
+				"cwd": "${workspaceFolder}"
+			}
+		},
+		{
+			"type": "func",
+			"dependsOn": "package (functions)",
+			"options": {
+				"cwd": "${workspaceFolder}/target/azure-functions/${config:azureFunctions.appName}"
+			},
+			"command": "host start",
+			"isBackground": true,
+			"problemMatcher": "$func-java-watch"
+		}
+	]
+}
